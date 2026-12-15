@@ -1,0 +1,23 @@
+/* Heading */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  color: var(--tomato);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 0.95;
+}
+
+.title em {
+  color: var(--ink);
+}

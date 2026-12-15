@@ -1,0 +1,63 @@
+/* Banner */
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 48px;
+  overflow: hidden;
+  background: var(--surface-low);
+  border-radius: var(--radius-lg);
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 260px;
+  height: 260px;
+  background: var(--error-container);
+  border-radius: 62% 38% 55% 45%;
+  opacity: 0.6;
+}
+
+/* Content */
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.label {
+  color: var(--tomato);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.content em {
+  color: var(--tomato);
+}
+
+/* Image */
+.image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
+}
+
+/* Hover */
+.image {
+  transition: transform 0.5s;
+}
+
+.banner:hover .image {
+  transform: scale(1.03) rotate(-1deg);
+}

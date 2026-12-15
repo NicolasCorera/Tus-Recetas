@@ -1,0 +1,37 @@
+/* Empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+  background: var(--surface-low);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--error-container);
+  border-radius: 50%;
+  color: var(--tomato);
+  font-size: 2rem;
+}
+
+.message {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+/* Hover */
+.icon {
+  transition: transform 0.3s;
+}
+
+.empty:hover .icon {
+  transform: rotate(-10deg) scale(1.08);
+}

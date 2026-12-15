@@ -1,0 +1,27 @@
+/* Row */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: 2rem;
+  transition: color 0.2s, padding 0.2s;
+}
+
+.row:hover {
+  padding-left: 16px;
+  color: var(--tomato);
+}
+
+.image {
+  border-radius: 50%;
+}
+
+.title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}

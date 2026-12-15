@@ -1,0 +1,83 @@
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Variants */
+.primary {
+  background: var(--tomato);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: var(--primary);
+}
+
+.ghost {
+  background: transparent;
+  border-color: var(--outline);
+  color: var(--ink);
+}
+
+.ghost:hover {
+  background: var(--surface-high);
+}
+
+.danger {
+  background: var(--error-container);
+  color: var(--error);
+}
+
+.danger:hover {
+  background: var(--error);
+  color: var(--white);
+}
+
+.small {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+/* Light variants */
+.light {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.light:hover {
+  background: var(--white);
+}
+
+.onDark {
+  background: transparent;
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.onDark:hover {
+  background: rgba(246, 241, 231, 0.18);
+}
+
+/* Interaction */
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  cursor: default;
+  transform: none;
+}

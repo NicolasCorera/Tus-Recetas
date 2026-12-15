@@ -1,0 +1,42 @@
+/* Loader */
+.loader {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.block {
+  height: 280px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.block:nth-of-type(2) {
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+}
+
+.block:nth-of-type(3) {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Animation */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
