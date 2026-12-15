@@ -1,21 +1,28 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import PageMeta from '../components/PageMeta/PageMeta.jsx';
+import Button from '../components/Button/Button.jsx';
 import RecipeDetail from '../components/RecipeDetail/RecipeDetail.jsx';
 import Loader from '../components/Loader/Loader.jsx';
 import ErrorMessage from '../components/ErrorMessage/ErrorMessage.jsx';
 import useMeal from '../hooks/useMeal.js';
 import useMyRecipes from '../hooks/useMyRecipes.js';
-import Icon from '../components/Icon/Icon.jsx';
+import NotFoundPage from './NotFoundPage.jsx';
 import styles from './RecipeDetailPage.module.css';
 
 export default function RecipeDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { recipe, isLoading, error } = useMeal(id);
-  const { addRecipe } = useMyRecipes();
+  const { addRecipe, deleteRecipe, getRecipeBySourceId } = useMyRecipes();
+  const savedRecipe = getRecipeBySourceId(id);
+  const isSaved = Boolean(savedRecipe);
 
   function handleSave() {
-    const saved = addRecipe({
+    if (savedRecipe) {
+      deleteRecipe(savedRecipe.id);
+      return;
+    }
+    addRecipe({
+      sourceId: id,
       name: recipe.name,
       category: recipe.category,
       area: recipe.area,
@@ -23,18 +30,33 @@ export default function RecipeDetailPage() {
       ingredients: recipe.ingredients,
       instructions: recipe.instructions,
     });
-    navigate(`/mis-recetas/${saved.id}`);
   }
 
   if (isLoading) return <Loader />;
-  if (error) return <ErrorMessage message={error} />;
-  if (!recipe) return <ErrorMessage message="Receta no encontrada." />;
+
+  if (error) {
+    return (
+      <ErrorMessage message={error}>
+        <Button to="/recetas" icon="arrow_back">Volver a recetas</Button>
+      </ErrorMessage>
+    );
+  }
+
+  if (!recipe) return <NotFoundPage />;
 
   return (
     <div className={styles.page}>
       <PageMeta title={`Tus Recetas | ${recipe.name}`} description={`Receta de ${recipe.name}.`} />
       <RecipeDetail recipe={recipe}>
-        <button type="button" onClick={handleSave}><Icon name="bookmark_add" /> Guardar en mis recetas</button>
+        <Button
+          variant="light"
+          icon={isSaved ? 'bookmark_remove' : 'bookmark_add'}
+          onClick={handleSave}
+          className={isSaved ? styles.saved : undefined}
+        >
+          {isSaved ? 'Quitar de mis recetas' : 'Guardar en mis recetas'}
+        </Button>
+        <Button variant="onDark" to="/recetas" icon="arrow_back">Volver a recetas</Button>
       </RecipeDetail>
     </div>
   );

@@ -1,0 +1,127 @@
+/* Layout */
+.detail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.tile {
+  padding: 32px;
+  background: var(--surface-low);
+  border-radius: var(--radius-lg);
+}
+
+/* Image */
+.image {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+/* Title */
+.titleTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tags {
+  color: var(--tomato);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.title em {
+  color: var(--tomato);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: var(--tomato);
+}
+
+/* Ingredients */
+.ingredients {
+  background: var(--surface);
+}
+
+.heading {
+  margin-bottom: 20px;
+  font-size: 1.75rem;
+}
+
+.ingredientList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ingredient {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.ingredient span {
+  color: var(--tomato);
+}
+
+/* Instructions */
+.instructions {
+  grid-column: span 2;
+  background: var(--cream-bright);
+  border: 1px solid var(--outline-variant);
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+}
+
+.stepNumber {
+  color: var(--tomato);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+/* Hover */
+.tile {
+  transition: box-shadow 0.25s;
+}
+
+.tile:hover {
+  box-shadow: 0 12px 28px rgba(31, 27, 21, 0.1);
+}
+
+.ingredient {
+  transition: padding 0.2s, color 0.2s;
+}
+
+.ingredient:hover {
+  padding-left: 8px;
+  color: var(--tomato);
+}

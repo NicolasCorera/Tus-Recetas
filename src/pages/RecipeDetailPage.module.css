@@ -1,0 +1,22 @@
+/* Page */
+.page {
+  display: block;
+}
+
+/* Saved */
+.saved {
+  color: var(--tomato);
+  animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
