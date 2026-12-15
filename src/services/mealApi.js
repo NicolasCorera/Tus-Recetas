@@ -38,5 +38,26 @@ export async function searchMeals(query, signal) {
 
 export async function getMealById(id, signal) {
   const data = await request(`/lookup.php?i=${encodeURIComponent(id)}`, signal);
-  return data.meals ? normalizeMeal(data.meals[0]) : null;
+  return Array.isArray(data.meals) && data.meals.length > 0 ? normalizeMeal(data.meals[0]) : null;
+}
+
+const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
+let allMealsPromise = null;
+
+export function getAllMeals() {
+  if (!allMealsPromise) {
+    allMealsPromise = Promise.all(LETTERS.map((letter) => request(`/search.php?f=${letter}`)))
+      .then((responses) => {
+        const byId = new Map();
+        responses.forEach((data) => {
+          (data.meals ?? []).forEach((meal) => byId.set(meal.idMeal, normalizeMeal(meal)));
+        });
+        return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
+      })
+      .catch((error) => {
+        allMealsPromise = null;
+        throw error;
+      });
+  }
+  return allMealsPromise;
 }
