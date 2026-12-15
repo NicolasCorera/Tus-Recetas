@@ -1,0 +1,27 @@
+import { Route, Routes } from 'react-router-dom';
+import Layout from '../components/Layout/Layout.jsx';
+import HomePage from '../pages/HomePage.jsx';
+import RecipesPage from '../pages/RecipesPage.jsx';
+import RecipeDetailPage from '../pages/RecipeDetailPage.jsx';
+import MyRecipesPage from '../pages/MyRecipesPage.jsx';
+import MyRecipeDetailPage from '../pages/MyRecipeDetailPage.jsx';
+import NewRecipePage from '../pages/NewRecipePage.jsx';
+import EditRecipePage from '../pages/EditRecipePage.jsx';
+import NotFoundPage from '../pages/NotFoundPage.jsx';
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="recetas" element={<RecipesPage />} />
+        <Route path="recetas/:id" element={<RecipeDetailPage />} />
+        <Route path="mis-recetas" element={<MyRecipesPage />} />
+        <Route path="mis-recetas/nueva" element={<NewRecipePage />} />
+        <Route path="mis-recetas/:id" element={<MyRecipeDetailPage />} />
+        <Route path="mis-recetas/:id/editar" element={<EditRecipePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

@@ -1,0 +1,27 @@
+import { useNavigate } from 'react-router-dom';
+import PageMeta from '../components/PageMeta/PageMeta.jsx';
+import RecipeForm from '../components/RecipeForm/RecipeForm.jsx';
+import useMyRecipes from '../hooks/useMyRecipes.js';
+import styles from './NewRecipePage.module.css';
+
+export default function NewRecipePage() {
+  const navigate = useNavigate();
+  const { addRecipe } = useMyRecipes();
+
+  function handleSubmit(data) {
+    const recipe = addRecipe(data);
+    navigate(`/mis-recetas/${recipe.id}`);
+  }
+
+  function handleCancel() {
+    navigate('/mis-recetas');
+  }
+
+  return (
+    <section className={styles.page}>
+      <PageMeta title="Tus Recetas | Nueva receta" description="Creá una nueva receta." />
+      <h1>Nueva receta</h1>
+      <RecipeForm onSubmit={handleSubmit} onCancel={handleCancel} />
+    </section>
+  );
+}
