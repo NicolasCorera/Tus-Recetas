@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import Icon from '../Icon/Icon.jsx';
-import { getPlaceholderImage } from '../../utils/images.js';
+import { IMAGES } from '../../utils/images.js';
 import styles from './ProfileMenu.module.css';
 
 export default function ProfileMenu() {
@@ -14,13 +14,14 @@ export default function ProfileMenu() {
   return (
     <div className={styles.profile}>
       <button type="button" onClick={handleToggle} aria-expanded={isOpen} aria-controls={menuId} className={styles.button}>
-        <img src={getPlaceholderImage(40, 40, 'Perfil')} alt="" width="40" height="40" className={styles.avatar} />
+        <img src={IMAGES.avatar} alt="" width="32" height="32" className={styles.avatar} />
         Mi perfil
+        <Icon name={isOpen ? 'expand_less' : 'expand_more'} />
       </button>
       {isOpen && (
         <ul id={menuId} className={styles.menu}>
           <li>
-            <button type="button"><Icon name="logout" /> Cerrar sesión</button>
+            <button type="button" className={styles.menuItem}><Icon name="logout" /> Cerrar sesión</button>
           </li>
         </ul>
       )}

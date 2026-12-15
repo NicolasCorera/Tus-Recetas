@@ -1,0 +1,58 @@
+/* Profile */
+.profile {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+/* Menu */
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  padding: 6px;
+  background: var(--cream-bright);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(31, 27, 21, 0.12);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.menuItem:hover {
+  background: var(--surface-low);
+}
+
+/* Hover */
+.button {
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.button:hover {
+  background: var(--surface);
+  border-color: var(--outline);
+}
