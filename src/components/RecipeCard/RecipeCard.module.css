@@ -1,0 +1,162 @@
+/* Card */
+.card {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  border-radius: var(--radius-md);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(31, 27, 21, 0.2);
+}
+
+.card:focus-within {
+  outline: 2px solid var(--tomato);
+  outline-offset: 2px;
+}
+
+.image {
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s, filter 0.3s;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tag {
+  color: var(--tomato);
+  font-weight: 600;
+}
+
+.title {
+  font-size: 1.35rem;
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Overlay variant */
+.overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--surface-high);
+  color: var(--white);
+}
+
+.overlay .image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+}
+
+.overlay:hover .image {
+  transform: scale(1.07);
+}
+
+.overlay .body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 56px 20px 20px;
+  background: linear-gradient(to top, rgba(31, 27, 21, 0.9), rgba(31, 27, 21, 0.55) 60%, rgba(31, 27, 21, 0));
+}
+
+.overlay .tag {
+  color: var(--cream);
+}
+
+.overlay:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Stacked variant */
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stacked:hover {
+  box-shadow: none;
+}
+
+.stacked .image {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+}
+
+.stacked:hover .image {
+  filter: brightness(0.9);
+}
+
+.stacked .body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.stacked:hover .title {
+  color: var(--tomato);
+}
+
+/* Link */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Loading */
+.image {
+  transition: opacity 0.4s, transform 0.5s, filter 0.3s;
+}
+
+.body {
+  transition: opacity 0.4s;
+}
+
+.loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.loading .image,
+.loading .body {
+  opacity: 0;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
