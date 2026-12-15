@@ -1,0 +1,106 @@
+/* Home */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding-top: 32px;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.title {
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  line-height: 0.9;
+}
+
+.title em {
+  color: var(--tomato);
+}
+
+.subtitle {
+  max-width: 28ch;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.label {
+  color: var(--tomato);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Collage */
+.collage {
+  position: relative;
+  min-height: 460px;
+}
+
+.collageMain {
+  position: absolute;
+  inset: 40px 80px 0 0;
+  width: calc(100% - 80px);
+  height: calc(100% - 40px);
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.collageTop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 6px solid var(--cream);
+  border-radius: 50%;
+}
+
+.collageBottom {
+  position: absolute;
+  right: 20px;
+  bottom: -24px;
+  width: 200px;
+  height: 240px;
+  object-fit: cover;
+  border: 6px solid var(--cream);
+  border-radius: 100px 100px var(--radius-md) var(--radius-md);
+}
+
+/* Sections */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader em {
+  color: var(--tomato);
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}

@@ -1,33 +1,49 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import PageMeta from '../components/PageMeta/PageMeta.jsx';
+import Button from '../components/Button/Button.jsx';
 import RecipeDetail from '../components/RecipeDetail/RecipeDetail.jsx';
-import ErrorMessage from '../components/ErrorMessage/ErrorMessage.jsx';
+import ConfirmDialog from '../components/ConfirmDialog/ConfirmDialog.jsx';
 import useMyRecipes from '../hooks/useMyRecipes.js';
-import Icon from '../components/Icon/Icon.jsx';
+import NotFoundPage from './NotFoundPage.jsx';
 import styles from './MyRecipeDetailPage.module.css';
 
 export default function MyRecipeDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { getRecipe, deleteRecipe } = useMyRecipes();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const recipe = getRecipe(id);
 
-  function handleDelete() {
-    if (window.confirm(`¿Eliminar "${recipe.name}"?`)) {
-      deleteRecipe(recipe.id);
-      navigate('/mis-recetas');
-    }
+  function handleAskDelete() {
+    setIsConfirmOpen(true);
   }
 
-  if (!recipe) return <ErrorMessage message="Receta no encontrada." />;
+  function handleCancelDelete() {
+    setIsConfirmOpen(false);
+  }
+
+  function handleConfirmDelete() {
+    deleteRecipe(recipe.id);
+    navigate('/mis-recetas');
+  }
+
+  if (!recipe) return <NotFoundPage />;
 
   return (
     <div className={styles.page}>
       <PageMeta title={`Tus Recetas | ${recipe.name}`} description={`Receta de ${recipe.name}.`} />
       <RecipeDetail recipe={recipe}>
-        <Link to={`/mis-recetas/${recipe.id}/editar`}><Icon name="edit" /> Editar</Link>
-        <button type="button" onClick={handleDelete}><Icon name="delete" /> Eliminar</button>
+        <Button to={`/mis-recetas/${recipe.id}/editar`} variant="light" icon="edit">Editar</Button>
+        <Button variant="onDark" icon="delete" onClick={handleAskDelete}>Eliminar</Button>
       </RecipeDetail>
+      <ConfirmDialog
+        isOpen={isConfirmOpen}
+        title="¿Eliminar esta receta?"
+        confirmLabel="Eliminar"
+        onConfirm={handleConfirmDelete}
+        onCancel={handleCancelDelete}
+      />
     </div>
   );
 }
