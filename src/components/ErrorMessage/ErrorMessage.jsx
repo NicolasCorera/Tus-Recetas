@@ -1,7 +1,10 @@
+import EmptyState from '../EmptyState/EmptyState.jsx';
 import styles from './ErrorMessage.module.css';
 
-export default function ErrorMessage({ message }) {
+export default function ErrorMessage({ message, children }) {
   return (
-    <p role="alert" className={styles.error}>{message}</p>
+    <div role="alert" className={styles.error}>
+      <EmptyState icon="error" message={message}>{children}</EmptyState>
+    </div>
   );
 }

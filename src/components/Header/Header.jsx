@@ -1,22 +1,28 @@
 import { Link, NavLink } from 'react-router-dom';
 import Icon from '../Icon/Icon.jsx';
-import { getPlaceholderImage } from '../../utils/images.js';
+import { IMAGES } from '../../utils/images.js';
 import ProfileMenu from '../ProfileMenu/ProfileMenu.jsx';
 import styles from './Header.module.css';
 
-export default function Header() {
+export default function Header({ hideActive = false }) {
+  function getLinkClassName({ isActive }) {
+    return isActive && !hideActive ? `${styles.link} ${styles.active}` : styles.link;
+  }
+
   return (
     <header className={styles.header}>
-      <Link to="/" className={styles.logo}>
-        <img src={getPlaceholderImage(40, 40, 'TR')} alt="" width="40" height="40" />
-        Tus Recetas
-      </Link>
-      <nav aria-label="Principal" className={styles.nav}>
-        <NavLink to="/" end><Icon name="home" /> Inicio</NavLink>
-        <NavLink to="/recetas"><Icon name="restaurant_menu" /> Recetas</NavLink>
-        <NavLink to="/mis-recetas"><Icon name="menu_book" /> Mis recetas</NavLink>
-      </nav>
-      <ProfileMenu />
+      <div className={styles.pill}>
+        <Link to="/" className={styles.logo}>
+          <img src={IMAGES.logo} alt="" width="28" height="28" className={styles.logoImage} />
+          Tus <em>Recetas</em>
+        </Link>
+        <nav aria-label="Principal" className={styles.nav}>
+          <NavLink to="/" end className={getLinkClassName}><Icon name="home" /> Inicio</NavLink>
+          <NavLink to="/recetas" className={getLinkClassName}><Icon name="restaurant_menu" /> Recetas</NavLink>
+          <NavLink to="/mis-recetas" className={getLinkClassName}><Icon name="menu_book" /> Mis recetas</NavLink>
+        </nav>
+        <ProfileMenu />
+      </div>
     </header>
   );
 }

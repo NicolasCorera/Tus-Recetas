@@ -1,8 +1,9 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import PageMeta from '../components/PageMeta/PageMeta.jsx';
+import PageHeading from '../components/PageHeading/PageHeading.jsx';
 import RecipeForm from '../components/RecipeForm/RecipeForm.jsx';
-import ErrorMessage from '../components/ErrorMessage/ErrorMessage.jsx';
 import useMyRecipes from '../hooks/useMyRecipes.js';
+import NotFoundPage from './NotFoundPage.jsx';
 import styles from './EditRecipePage.module.css';
 
 export default function EditRecipePage() {
@@ -13,19 +14,19 @@ export default function EditRecipePage() {
 
   function handleSubmit(data) {
     updateRecipe(id, data);
-    navigate(`/mis-recetas/${id}`);
+    navigate('/mis-recetas');
   }
 
   function handleCancel() {
     navigate(`/mis-recetas/${id}`);
   }
 
-  if (!recipe) return <ErrorMessage message="Receta no encontrada." />;
+  if (!recipe) return <NotFoundPage />;
 
   return (
     <section className={styles.page}>
       <PageMeta title="Tus Recetas | Editar receta" description="Editá tu receta." />
-      <h1>Editar receta</h1>
+      <PageHeading>Editar <em>receta</em></PageHeading>
       <RecipeForm initialRecipe={recipe} onSubmit={handleSubmit} onCancel={handleCancel} />
     </section>
   );

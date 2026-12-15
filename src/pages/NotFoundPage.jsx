@@ -1,16 +1,27 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import PageMeta from '../components/PageMeta/PageMeta.jsx';
-import { getPlaceholderImage } from '../utils/images.js';
-import Icon from '../components/Icon/Icon.jsx';
+import Button from '../components/Button/Button.jsx';
+import { IMAGES } from '../utils/images.js';
 import styles from './NotFoundPage.module.css';
 
 export default function NotFoundPage() {
+  const { setIsNotFound } = useOutletContext();
+
+  useEffect(() => {
+    setIsNotFound(true);
+    return () => setIsNotFound(false);
+  }, [setIsNotFound]);
+
   return (
     <section className={styles.page}>
       <PageMeta title="Tus Recetas | Página no encontrada" description="La página que buscás no existe." />
-      <img src={getPlaceholderImage(600, 300, 'Página no encontrada')} alt="Página no encontrada" />
-      <h1>Página no encontrada</h1>
-      <Link to="/"><Icon name="home" /> Volver al inicio</Link>
+      <div className={styles.content}>
+        <p className={styles.code}>404</p>
+        <h1 className={styles.title}>Página no <em>encontrada</em></h1>
+        <Button to="/" icon="home">Volver al inicio</Button>
+      </div>
+      <img src={IMAGES.notFound} alt="Plato vacío sobre una mesa" className={styles.image} />
     </section>
   );
 }

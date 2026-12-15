@@ -1,23 +1,28 @@
 import { useEffect, useState } from 'react';
-import { searchMeals } from '../services/mealApi';
+import { getAllMeals } from '../services/mealApi';
 
-export default function useMeals(query) {
-  const [result, setResult] = useState({ query: null, recipes: [], error: null });
+export default function useMeals(query, category = '') {
+  const [state, setState] = useState({ meals: null, error: null });
 
   useEffect(() => {
-    const controller = new AbortController();
-    searchMeals(query, controller.signal)
-      .then((recipes) => setResult({ query, recipes, error: null }))
-      .catch((error) => {
-        if (error.name === 'AbortError') return;
-        setResult({ query, recipes: [], error: error.message });
-      });
-    return () => controller.abort();
-  }, [query]);
+    let isCurrent = true;
+    getAllMeals()
+      .then((meals) => isCurrent && setState({ meals, error: null }))
+      .catch((error) => isCurrent && setState({ meals: null, error: error.message }));
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
+
+  const normalizedQuery = query.toLowerCase();
+  const recipes = (state.meals ?? []).filter((meal) => (
+    meal.name.toLowerCase().includes(normalizedQuery)
+    && (!category || meal.category === category)
+  ));
 
   return {
-    recipes: result.recipes,
-    error: result.query === query ? result.error : null,
-    isLoading: result.query !== query,
+    recipes,
+    error: state.error,
+    isLoading: !state.meals && !state.error,
   };
 }

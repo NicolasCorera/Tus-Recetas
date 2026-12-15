@@ -27,5 +27,9 @@ export default function useMyRecipes() {
     return recipes.find((recipe) => recipe.id === id) ?? null;
   }
 
-  return { recipes, addRecipe, updateRecipe, deleteRecipe, getRecipe };
+  function getRecipeBySourceId(sourceId) {
+    return recipes.find((recipe) => recipe.sourceId === sourceId) ?? null;
+  }
+
+  return { recipes, addRecipe, updateRecipe, deleteRecipe, getRecipe, getRecipeBySourceId };
 }

@@ -1,0 +1,38 @@
+/* List */
+.list {
+  display: grid;
+  gap: var(--gap);
+}
+
+.item {
+  min-height: 0;
+}
+
+/* Bento */
+.bento {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+}
+
+/* Staggered */
+.staggered {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.staggered .item:nth-child(2) {
+  margin-top: 64px;
+}
+
+.staggered .item:nth-child(3) {
+  margin-top: 24px;
+}
+
+.staggered .item:nth-child(2) img {
+  border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+}
+
+.staggered .item:nth-child(3) img {
+  border-radius: var(--radius-lg) 120px var(--radius-lg) var(--radius-lg);
+}

@@ -1,6 +1,11 @@
 import { useId, useState } from 'react';
-import { linesToList, listToLines, validateRecipe } from '../../utils/recipeForm.js';
+import ListEditor from '../ListEditor/ListEditor.jsx';
 import Icon from '../Icon/Icon.jsx';
+import Button from '../Button/Button.jsx';
+import { IMAGES } from '../../utils/images.js';
+import { fileToDataUrl } from '../../utils/imageFile.js';
+import { splitSteps } from '../../utils/text.js';
+import { linesToList, listToLines, validateRecipe } from '../../utils/recipeForm.js';
 import styles from './RecipeForm.module.css';
 
 export default function RecipeForm({ initialRecipe, onSubmit, onCancel }) {
@@ -11,62 +16,148 @@ export default function RecipeForm({ initialRecipe, onSubmit, onCancel }) {
     area: initialRecipe?.area ?? '',
     image: initialRecipe?.image ?? '',
     ingredients: listToLines(initialRecipe?.ingredients ?? []),
-    instructions: initialRecipe?.instructions ?? '',
+    instructions: splitSteps(initialRecipe?.instructions ?? '').join('\n'),
   });
   const [errors, setErrors] = useState({});
+  const [isDragging, setIsDragging] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
   }
 
+  async function processImage(file) {
+    if (!file.type.startsWith('image/')) {
+      setErrors((current) => ({ ...current, image: 'El archivo debe ser una imagen.' }));
+      return;
+    }
+    try {
+      const image = await fileToDataUrl(file);
+      setValues((current) => ({ ...current, image }));
+      setErrors((current) => ({ ...current, image: undefined }));
+    } catch {
+      setErrors((current) => ({ ...current, image: 'No se pudo leer la imagen.' }));
+    }
+  }
+
+  function handleImageChange(event) {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (file) processImage(file);
+  }
+
+  function handleDragOver(event) {
+    event.preventDefault();
+    setIsDragging(true);
+  }
+
+  function handleDragLeave() {
+    setIsDragging(false);
+  }
+
+  function handleDrop(event) {
+    event.preventDefault();
+    setIsDragging(false);
+    const file = event.dataTransfer.files[0];
+    if (file) processImage(file);
+  }
+
+  function handleRemoveImage() {
+    setValues((current) => ({ ...current, image: '' }));
+    setErrors((current) => ({ ...current, image: undefined }));
+  }
+
+  function handleIngredientsChange(ingredients) {
+    setValues((current) => ({ ...current, ingredients }));
+  }
+
+  function handleInstructionsChange(instructions) {
+    setValues((current) => ({ ...current, instructions }));
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     const validationErrors = validateRecipe(values);
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
+    setErrors((current) => ({ ...validationErrors, image: current.image }));
+    if (Object.keys(validationErrors).length > 0 || errors.image) return;
     onSubmit({
       name: values.name.trim(),
       category: values.category.trim(),
       area: values.area.trim(),
-      image: values.image.trim(),
+      image: values.image,
       ingredients: linesToList(values.ingredients),
-      instructions: values.instructions.trim(),
+      instructions: linesToList(values.instructions).join('\n'),
     });
   }
 
+  const previewSrc = values.image || IMAGES.noImage;
+
   return (
     <form onSubmit={handleSubmit} noValidate className={styles.form}>
-      <div className={styles.field}>
-        <label htmlFor={`${baseId}-name`}>Nombre</label>
-        <input id={`${baseId}-name`} name="name" value={values.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} />
-        {errors.name && <p role="alert">{errors.name}</p>}
+      <div className={`${styles.tile} ${styles.main}`}>
+        <div className={styles.field}>
+          <label htmlFor={`${baseId}-name`}>Nombre</label>
+          <input id={`${baseId}-name`} name="name" value={values.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} />
+          {errors.name && <p role="alert" className={styles.error}>{errors.name}</p>}
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${baseId}-category`}>Categoría</label>
+          <input id={`${baseId}-category`} name="category" value={values.category} onChange={handleChange} />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${baseId}-area`}>Origen</label>
+          <input id={`${baseId}-area`} name="area" value={values.area} onChange={handleChange} />
+        </div>
       </div>
-      <div className={styles.field}>
-        <label htmlFor={`${baseId}-category`}>Categoría</label>
-        <input id={`${baseId}-category`} name="category" value={values.category} onChange={handleChange} />
+      <div className={`${styles.tile} ${styles.media}`}>
+        <label
+          htmlFor={`${baseId}-image`}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`${styles.dropzone} ${isDragging ? styles.dragging : ''}`}
+        >
+          <img src={previewSrc} alt="Vista previa de la imagen" className={styles.preview} />
+          <span className={styles.dropHint}>
+            <Icon name="upload" />
+            {values.image ? 'Cambiar imagen' : 'Arrastrá una imagen o hacé clic'}
+          </span>
+          <input id={`${baseId}-image`} type="file" accept="image/*" onChange={handleImageChange} className={styles.fileInput} />
+        </label>
+        {values.image && (
+          <Button variant="ghost" size="small" icon="delete" onClick={handleRemoveImage}>Quitar imagen</Button>
+        )}
+        {errors.image && <p role="alert" className={styles.error}>{errors.image}</p>}
       </div>
-      <div className={styles.field}>
-        <label htmlFor={`${baseId}-area`}>Origen</label>
-        <input id={`${baseId}-area`} name="area" value={values.area} onChange={handleChange} />
+      <div className={`${styles.tile} ${styles.list}`}>
+        <label htmlFor={`${baseId}-ingredients`}>Ingredientes</label>
+        <ListEditor
+          id={`${baseId}-ingredients`}
+          value={values.ingredients}
+          onChange={handleIngredientsChange}
+          invalid={Boolean(errors.ingredients)}
+          itemLabel="Ingrediente"
+          addLabel="Agregar ingrediente"
+        />
+        {errors.ingredients && <p role="alert" className={styles.error}>{errors.ingredients}</p>}
       </div>
-      <div className={styles.field}>
-        <label htmlFor={`${baseId}-image`}>Imagen (URL)</label>
-        <input id={`${baseId}-image`} name="image" value={values.image} onChange={handleChange} aria-invalid={Boolean(errors.image)} />
-        {errors.image && <p role="alert">{errors.image}</p>}
-      </div>
-      <div className={styles.field}>
-        <label htmlFor={`${baseId}-ingredients`}>Ingredientes (uno por línea)</label>
-        <textarea id={`${baseId}-ingredients`} name="ingredients" rows="6" value={values.ingredients} onChange={handleChange} aria-invalid={Boolean(errors.ingredients)} />
-        {errors.ingredients && <p role="alert">{errors.ingredients}</p>}
-      </div>
-      <div className={styles.field}>
+      <div className={`${styles.tile} ${styles.list}`}>
         <label htmlFor={`${baseId}-instructions`}>Instrucciones</label>
-        <textarea id={`${baseId}-instructions`} name="instructions" rows="8" value={values.instructions} onChange={handleChange} aria-invalid={Boolean(errors.instructions)} />
-        {errors.instructions && <p role="alert">{errors.instructions}</p>}
+        <ListEditor
+          id={`${baseId}-instructions`}
+          value={values.instructions}
+          onChange={handleInstructionsChange}
+          invalid={Boolean(errors.instructions)}
+          itemLabel="Paso"
+          addLabel="Agregar paso"
+          numbered
+        />
+        {errors.instructions && <p role="alert" className={styles.error}>{errors.instructions}</p>}
       </div>
-      <button type="submit"><Icon name="save" /> Guardar</button>
-      <button type="button" onClick={onCancel}><Icon name="close" /> Cancelar</button>
+      <div className={styles.actions}>
+        <Button type="submit" icon="save">Guardar</Button>
+        <Button variant="ghost" icon="close" onClick={onCancel}>Cancelar</Button>
+      </div>
     </form>
   );
 }
