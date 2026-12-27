@@ -1,22 +1,29 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import PageMeta from '../components/PageMeta/PageMeta.jsx';
 import Button from '../components/Button/Button.jsx';
 import RecipeDetail from '../components/RecipeDetail/RecipeDetail.jsx';
 import Loader from '../components/Loader/Loader.jsx';
 import ErrorMessage from '../components/ErrorMessage/ErrorMessage.jsx';
 import useMeal from '../hooks/useMeal.js';
+import useAuth from '../hooks/useAuth.js';
 import useMyRecipes from '../hooks/useMyRecipes.js';
 import NotFoundPage from './NotFoundPage.jsx';
 import styles from './RecipeDetailPage.module.css';
 
 export default function RecipeDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const { recipe, isLoading, error } = useMeal(id);
   const { addRecipe, deleteRecipe, getRecipeBySourceId } = useMyRecipes();
   const savedRecipe = getRecipeBySourceId(id);
   const isSaved = Boolean(savedRecipe);
 
   function handleSave() {
+    if (!user) {
+      navigate('/ingresar', { state: { from: `/recetas/${id}` } });
+      return;
+    }
     if (savedRecipe) {
       deleteRecipe(savedRecipe.id);
       return;
