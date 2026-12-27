@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, createBrowserRouter, createRoutesFromElements } from 'react-router-dom';
 import Layout from '../components/Layout/Layout.jsx';
 import AuthLayout from '../components/AuthLayout/AuthLayout.jsx';
 import HomePage from '../pages/HomePage.jsx';
@@ -14,9 +14,9 @@ import RegisterPage from '../pages/RegisterPage.jsx';
 import ProtectedRoute from '../components/ProtectedRoute/ProtectedRoute.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
-export default function AppRoutes() {
-  return (
-    <Routes>
+export const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
       <Route element={<AuthLayout />}>
         <Route path="ingresar" element={<LoginPage />} />
         <Route path="registro" element={<RegisterPage />} />
@@ -34,6 +34,6 @@ export default function AppRoutes() {
         <Route path="contacto" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-    </Routes>
-  );
-}
+    </>,
+  ),
+);

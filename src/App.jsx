@@ -1,5 +1,11 @@
-import AppRoutes from './routes/AppRoutes.jsx';
+import { RouterProvider } from 'react-router-dom';
+import AuthProvider from './components/AuthProvider/AuthProvider.jsx';
+import { router } from './routes/router.jsx';
 
 export default function App() {
-  return <AppRoutes />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }
