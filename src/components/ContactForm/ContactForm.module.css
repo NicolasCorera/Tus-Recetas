@@ -8,6 +8,22 @@
   border-radius: var(--radius-lg);
 }
 
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields:disabled input,
+.fields:disabled textarea {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .honey {
   display: none;
 }

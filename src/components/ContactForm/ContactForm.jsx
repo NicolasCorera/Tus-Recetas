@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Button from '../Button/Button.jsx';
 import EmptyState from '../EmptyState/EmptyState.jsx';
 import FormField from '../FormField/FormField.jsx';
+import Spinner from '../Spinner/Spinner.jsx';
 import { sendContactMessage } from '../../services/contactApi.js';
 import { validateContact } from '../../utils/validation.js';
 import styles from './ContactForm.module.css';
@@ -50,7 +51,7 @@ export default function ContactForm() {
   if (status === 'sent') {
     return (
       <div role="status">
-        <EmptyState icon="mark_email_read" message="¡Mensaje enviado correctamente!">
+        <EmptyState icon="mark_email_read" message="Mensaje enviado correctamente">
           <Button variant="ghost" onClick={handleReset}>Enviar otro mensaje</Button>
         </EmptyState>
       </div>
@@ -58,13 +59,17 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={styles.form}>
-      <FormField label="Nombre" name="name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
-      <FormField label="Correo electrónico" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} error={errors.email} />
-      <FormField label="Mensaje" name="message" multiline rows={6} value={values.message} onChange={handleChange} error={errors.message} />
-      <input name="honey" value={values.honey} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honey} />
-      {submitError && <p role="alert" className={styles.error}>{submitError}</p>}
-      <Button type="submit" icon="send" disabled={isSending}>{isSending ? 'Enviando…' : 'Enviar'}</Button>
+    <form onSubmit={handleSubmit} noValidate aria-busy={isSending} className={styles.form}>
+      <fieldset disabled={isSending} className={styles.fields}>
+        <FormField label="Nombre" name="name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
+        <FormField label="Correo electrónico" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} error={errors.email} />
+        <FormField label="Mensaje" name="message" multiline rows={6} value={values.message} onChange={handleChange} error={errors.message} />
+        <input name="honey" value={values.honey} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honey} />
+        {submitError && <p role="alert" className={styles.error}>{submitError}</p>}
+        <Button type="submit" icon={isSending ? undefined : 'send'}>
+          {isSending ? <Spinner label="Enviando…" /> : 'Enviar'}
+        </Button>
+      </fieldset>
     </form>
   );
 }
