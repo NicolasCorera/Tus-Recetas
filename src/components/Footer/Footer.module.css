@@ -24,6 +24,10 @@
   font-size: 0.9rem;
 }
 
+.nav a {
+  transition: color 0.2s;
+}
+
 .nav a:hover {
   color: var(--tomato);
 }

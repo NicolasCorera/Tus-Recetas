@@ -24,8 +24,11 @@
 .switch a {
   color: var(--tomato);
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
 }
 
 .switch a:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }

@@ -41,6 +41,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   text-align: left;
+  transition: background 0.2s;
 }
 
 .menuItem:hover {

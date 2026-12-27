@@ -52,6 +52,7 @@
   border-radius: var(--radius-pill);
   color: var(--muted);
   font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
 }
 
 .link:hover {
