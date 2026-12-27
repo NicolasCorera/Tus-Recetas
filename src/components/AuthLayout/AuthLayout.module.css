@@ -60,3 +60,18 @@
     animation: none;
   }
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media {
+    display: none;
+  }
+
+  .main {
+    padding: 24px 16px 40px;
+  }
+}

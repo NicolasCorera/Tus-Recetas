@@ -61,3 +61,11 @@
 .banner:hover .image {
   transform: scale(1.03) rotate(-1deg);
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 20px;
+  }
+}

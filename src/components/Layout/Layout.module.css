@@ -13,3 +13,14 @@
   padding: 32px 32px 96px;
   view-transition-name: page;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .layout {
+    padding-bottom: 64px;
+  }
+
+  .main {
+    padding: 24px 16px 48px;
+  }
+}

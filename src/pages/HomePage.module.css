@@ -104,3 +104,39 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .home {
+    gap: 72px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 8px;
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 19vw, 7rem);
+  }
+
+  .collage {
+    min-height: 320px;
+  }
+
+  .collageTop {
+    width: 112px;
+    height: 112px;
+  }
+
+  .collageBottom {
+    right: 8px;
+    width: 128px;
+    height: 160px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

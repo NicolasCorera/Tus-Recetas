@@ -125,3 +125,25 @@
   padding-left: 8px;
   color: var(--tomato);
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile {
+    padding: 20px;
+  }
+
+  .image {
+    grid-column: auto;
+    grid-row: auto;
+    height: 260px;
+    min-height: 0;
+  }
+
+  .instructions {
+    grid-column: auto;
+  }
+}

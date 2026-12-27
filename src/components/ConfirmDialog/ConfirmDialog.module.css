@@ -37,3 +37,14 @@
     transform: scale(1);
   }
 }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .dialog {
+    padding: 24px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

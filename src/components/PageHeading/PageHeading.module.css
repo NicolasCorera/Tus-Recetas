@@ -21,3 +21,10 @@
 .title em {
   color: var(--ink);
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+  }
+}

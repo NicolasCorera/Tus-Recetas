@@ -57,3 +57,59 @@
   background: var(--surface);
   border-color: var(--outline);
 }
+
+/* Name */
+.name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .profile {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .button,
+  .profile .signIn {
+    justify-content: center;
+    gap: 0;
+    min-width: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-size: 1.2rem;
+  }
+
+  .avatar,
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline-flex;
+  }
+
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .menu {
+    top: auto;
+    bottom: calc(100% + 16px);
+    white-space: nowrap;
+  }
+}

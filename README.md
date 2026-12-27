@@ -10,6 +10,8 @@ Aplicación web para descubrir recetas de todo el mundo, guardar las favoritas y
 - Guardado de recetas del catálogo en la colección personal.
 - Autenticación de demostración: registro, ingreso y cierre de sesión, con recetas separadas por cuenta.
 - Formulario de contacto con validación, confirmación de envío y manejo de errores, mediante [FormSubmit](https://formsubmit.co/).
+- Diseño responsive desde 320px, con navegación inferior en móviles.
+- Transiciones entre páginas con la View Transitions API.
 - Página 404.
 
 ## Tecnologías

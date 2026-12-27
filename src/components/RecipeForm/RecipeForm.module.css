@@ -167,3 +167,18 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile {
+    padding: 20px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}

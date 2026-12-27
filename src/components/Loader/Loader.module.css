@@ -40,3 +40,14 @@
     opacity: 0.45;
   }
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .loader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block:nth-of-type(n + 2) {
+    display: none;
+  }
+}

@@ -20,15 +20,22 @@ export default function ProfileMenu() {
   }
 
   if (!user) {
-    return <Button to="/ingresar" size="small" icon="login">Ingresar</Button>;
+    return (
+      <div className={styles.profile}>
+        <Button to="/ingresar" size="small" icon="login" className={styles.signIn}>
+          <span className={styles.name}>Ingresar</span>
+        </Button>
+      </div>
+    );
   }
 
   return (
     <div className={styles.profile}>
       <button type="button" onClick={handleToggle} aria-expanded={isOpen} aria-controls={menuId} className={styles.button}>
         <img src={IMAGES.avatar} alt="" width="32" height="32" className={styles.avatar} />
-        {user.name}
-        <Icon name={isOpen ? 'expand_less' : 'expand_more'} />
+        <span className={styles.mobileOnly}><Icon name="person" /></span>
+        <span className={styles.name}>{user.name}</span>
+        <span className={styles.desktopOnly}><Icon name={isOpen ? 'expand_less' : 'expand_more'} /></span>
       </button>
       {isOpen && (
         <ul id={menuId} className={styles.menu}>

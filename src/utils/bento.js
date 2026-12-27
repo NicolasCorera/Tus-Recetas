@@ -54,8 +54,8 @@ export function getBentoPlacements(total) {
     const rowOffset = bandIndex * BAND_ROWS;
     BANDS[size].forEach((tile) => {
       placements.push({
-        gridColumn: `${tile.column} / span ${tile.width}`,
-        gridRow: `${rowOffset + tile.row} / span ${tile.height}`,
+        '--column': `${tile.column} / span ${tile.width}`,
+        '--row': `${rowOffset + tile.row} / span ${tile.height}`,
       });
     });
   });

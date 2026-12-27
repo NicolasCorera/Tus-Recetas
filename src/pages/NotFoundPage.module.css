@@ -36,3 +36,11 @@
   object-fit: cover;
   border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0;
+  }
+}

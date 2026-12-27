@@ -58,3 +58,14 @@
 .wordmark em {
   color: var(--tomato);
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .inner {
+    padding: 24px 16px 0;
+  }
+
+  .wordmark {
+    font-size: 17vw;
+  }
+}

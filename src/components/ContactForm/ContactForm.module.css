@@ -18,3 +18,10 @@
   border-radius: var(--radius-sm);
   color: var(--error);
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form {
+    padding: 20px;
+  }
+}
