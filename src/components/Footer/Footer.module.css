@@ -11,15 +11,27 @@
 }
 
 /* Logo */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
 .logo {
-  display: inline-block;
-  margin-bottom: 16px;
+  display: inline-flex;
+  transition: transform 0.2s;
+}
+
+.logo:hover {
+  transform: scale(1.08);
 }
 
 /* Navigation */
 .nav {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   color: var(--muted);
   font-size: 0.9rem;
 }

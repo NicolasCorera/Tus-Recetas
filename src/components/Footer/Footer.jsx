@@ -6,15 +6,17 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <Link to="/" aria-label="Tus Recetas, inicio" className={styles.logo}>
-          <img src={IMAGES.logo} alt="" width="64" height="64" />
-        </Link>
-        <nav aria-label="Pie de página" className={styles.nav}>
-          <Link to="/">Inicio</Link>
-          <Link to="/recetas">Recetas</Link>
-          <Link to="/mis-recetas">Mis recetas</Link>
-          <Link to="/contacto">Contacto</Link>
-        </nav>
+        <div className={styles.row}>
+          <Link to="/" aria-label="Tus Recetas, inicio" className={styles.logo}>
+            <img src={IMAGES.logo} alt="" width="48" height="48" />
+          </Link>
+          <nav aria-label="Pie de página" className={styles.nav}>
+            <Link to="/">Inicio</Link>
+            <Link to="/recetas">Recetas</Link>
+            <Link to="/mis-recetas">Mis recetas</Link>
+            <Link to="/contacto">Contacto</Link>
+          </nav>
+        </div>
         <p className={styles.wordmark}>Tus <em>Recetas</em></p>
       </div>
     </footer>
