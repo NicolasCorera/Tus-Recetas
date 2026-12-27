@@ -65,6 +65,24 @@
     padding: 24px 16px 0;
   }
 
+  .row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav {
+    flex-wrap: nowrap;
+    gap: 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
   .wordmark {
     font-size: 17vw;
   }
