@@ -33,10 +33,6 @@
   color: var(--tomato);
 }
 
-.logoImage {
-  border-radius: 50%;
-}
-
 /* Navigation */
 .nav {
   display: flex;

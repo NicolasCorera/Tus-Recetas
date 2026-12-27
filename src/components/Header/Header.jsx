@@ -13,7 +13,7 @@ export default function Header({ hideActive = false }) {
     <header className={styles.header}>
       <div className={styles.pill}>
         <Link to="/" className={styles.logo}>
-          <img src={IMAGES.logo} alt="" width="28" height="28" className={styles.logoImage} />
+          <img src={IMAGES.logo} alt="" width="36" height="36" className={styles.logoImage} />
           Tus <em>Recetas</em>
         </Link>
         <nav aria-label="Principal" className={styles.nav}>

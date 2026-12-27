@@ -1,4 +1,4 @@
-import logo from '../assets/images/logo.svg';
+import logo from '../assets/images/logo.png';
 import avatar from '../assets/images/avatar.jpg';
 import heroMain from '../assets/images/hero-main.jpg';
 import heroTop from '../assets/images/hero-top.jpg';
