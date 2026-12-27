@@ -64,10 +64,6 @@
 }
 
 /* Hover */
-.logo:hover em {
-  color: var(--primary);
-}
-
 .logoImage {
   transition: transform 0.3s;
 }

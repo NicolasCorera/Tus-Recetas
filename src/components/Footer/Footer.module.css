@@ -42,12 +42,3 @@
 .wordmark em {
   color: var(--tomato);
 }
-
-/* Hover */
-.wordmark {
-  transition: color 0.3s;
-}
-
-.wordmark:hover {
-  color: var(--tomato);
-}
