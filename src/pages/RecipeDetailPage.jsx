@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import PageMeta from '../components/PageMeta/PageMeta.jsx';
 import Button from '../components/Button/Button.jsx';
@@ -18,34 +19,44 @@ export default function RecipeDetailPage() {
   const { addRecipe, deleteRecipe, getRecipeBySourceId } = useMyRecipes();
   const savedRecipe = getRecipeBySourceId(id);
   const isSaved = Boolean(savedRecipe);
+  const [saveError, setSaveError] = useState('');
 
   function handleSave() {
     if (!user) {
       navigate('/ingresar', { state: { from: `/recetas/${id}` }, viewTransition: true });
       return;
     }
-    if (savedRecipe) {
-      deleteRecipe(savedRecipe.id);
-      return;
+    setSaveError('');
+    try {
+      if (savedRecipe) {
+        deleteRecipe(savedRecipe.id);
+        return;
+      }
+      addRecipe({
+        sourceId: id,
+        name: recipe.name,
+        category: recipe.category,
+        area: recipe.area,
+        image: recipe.image,
+        ingredients: recipe.ingredients,
+        instructions: recipe.instructions,
+      });
+    } catch (error) {
+      setSaveError(error.message);
     }
-    addRecipe({
-      sourceId: id,
-      name: recipe.name,
-      category: recipe.category,
-      area: recipe.area,
-      image: recipe.image,
-      ingredients: recipe.ingredients,
-      instructions: recipe.instructions,
-    });
   }
 
-  if (isLoading) return <Loader />;
-
-  if (error) {
+  if (isLoading || error) {
     return (
-      <ErrorMessage message={error}>
-        <Button to="/recetas" icon="arrow_back">Volver a recetas</Button>
-      </ErrorMessage>
+      <>
+        <PageMeta title="Tus Recetas | Receta" description="Detalle de receta." />
+        <h1 className={styles.hidden}>Receta</h1>
+        {isLoading ? <Loader /> : (
+          <ErrorMessage message={error}>
+            <Button to="/recetas" icon="arrow_back">Volver a recetas</Button>
+          </ErrorMessage>
+        )}
+      </>
     );
   }
 
@@ -65,6 +76,7 @@ export default function RecipeDetailPage() {
         </Button>
         <Button variant="onDark" to="/recetas" icon="arrow_back">Volver a recetas</Button>
       </RecipeDetail>
+      {saveError && <p role="alert" className={styles.error}>{saveError}</p>}
     </div>
   );
 }

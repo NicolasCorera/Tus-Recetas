@@ -15,7 +15,11 @@ export function loadRecipes(userId) {
 }
 
 export function saveRecipes(userId, recipes) {
-  localStorage.setItem(getUserKey(userId), JSON.stringify(recipes));
+  try {
+    localStorage.setItem(getUserKey(userId), JSON.stringify(recipes));
+  } catch (error) {
+    throw new Error('No se pudo guardar. El almacenamiento del navegador está lleno.', { cause: error });
+  }
 }
 
 export function claimLegacyRecipes(userId) {

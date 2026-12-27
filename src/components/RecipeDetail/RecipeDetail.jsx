@@ -22,8 +22,8 @@ export default function RecipeDetail({ recipe, children }) {
       <section className={`${styles.tile} ${styles.ingredients}`}>
         <h2 className={styles.heading}>Ingredientes</h2>
         <ul className={styles.ingredientList}>
-          {recipe.ingredients.map((ingredient) => (
-            <li key={ingredient} className={styles.ingredient}>
+          {recipe.ingredients.map((ingredient, index) => (
+            <li key={`${index}-${ingredient}`} className={styles.ingredient}>
               <Icon name="check_circle" />
               {ingredient}
             </li>
@@ -34,7 +34,7 @@ export default function RecipeDetail({ recipe, children }) {
         <h2 className={styles.heading}>Instrucciones</h2>
         <ol className={styles.stepList}>
           {splitSteps(recipe.instructions).map((step, index) => (
-            <li key={step} className={styles.step}>
+            <li key={`${index}-${step}`} className={styles.step}>
               <span className={styles.stepNumber}>{String(index + 1).padStart(2, '0')}</span>
               <p>{step}</p>
             </li>

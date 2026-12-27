@@ -20,6 +20,7 @@ export default function RecipeForm({ initialRecipe, onSubmit, onCancel }) {
   });
   const [errors, setErrors] = useState({});
   const [isDragging, setIsDragging] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -78,16 +79,21 @@ export default function RecipeForm({ initialRecipe, onSubmit, onCancel }) {
   function handleSubmit(event) {
     event.preventDefault();
     const validationErrors = validateRecipe(values);
-    setErrors((current) => ({ ...validationErrors, image: current.image }));
-    if (Object.keys(validationErrors).length > 0 || errors.image) return;
-    onSubmit({
-      name: values.name.trim(),
-      category: values.category.trim(),
-      area: values.area.trim(),
-      image: values.image,
-      ingredients: linesToList(values.ingredients),
-      instructions: linesToList(values.instructions).join('\n'),
-    });
+    setErrors(validationErrors);
+    setSubmitError('');
+    if (Object.keys(validationErrors).length > 0) return;
+    try {
+      onSubmit({
+        name: values.name.trim(),
+        category: values.category.trim(),
+        area: values.area.trim(),
+        image: values.image,
+        ingredients: linesToList(values.ingredients),
+        instructions: linesToList(values.instructions).join('\n'),
+      });
+    } catch (error) {
+      setSubmitError(error.message);
+    }
   }
 
   const previewSrc = values.image || IMAGES.noImage;
@@ -154,6 +160,7 @@ export default function RecipeForm({ initialRecipe, onSubmit, onCancel }) {
         />
         {errors.instructions && <p role="alert" className={styles.error}>{errors.instructions}</p>}
       </div>
+      {submitError && <p role="alert" className={`${styles.error} ${styles.submitError}`}>{submitError}</p>}
       <div className={styles.actions}>
         <Button type="submit" icon="save">Guardar</Button>
         <Button variant="ghost" icon="close" onClick={onCancel}>Cancelar</Button>

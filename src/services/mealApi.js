@@ -28,7 +28,12 @@ async function request(path, signal) {
     throw new Error('No se pudo conectar con el servidor.', { cause: error });
   }
   if (!response.ok) throw new Error('No se pudieron cargar las recetas.');
-  return response.json();
+  try {
+    return await response.json();
+  } catch (error) {
+    if (error.name === 'AbortError') throw error;
+    throw new Error('No se pudieron cargar las recetas.', { cause: error });
+  }
 }
 
 export async function searchMeals(query, signal) {

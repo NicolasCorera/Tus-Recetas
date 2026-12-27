@@ -66,6 +66,10 @@
 }
 
 /* Actions */
+.submitError {
+  grid-column: 1 / -1;
+}
+
 .actions {
   display: flex;
   gap: 12px;

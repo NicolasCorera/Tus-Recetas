@@ -35,6 +35,7 @@ export default function MyRecipesPage() {
       </Banner>
       <RecipeList
         recipes={recipes}
+        headingLevel="h2"
         getLink={(recipe) => `/mis-recetas/${recipe.id}`}
         emptyContent={(
           <EmptyState icon="menu_book" message="Todavía no tenés recetas.">
