@@ -2,10 +2,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 28px;
-  background: var(--surface-low);
-  border-radius: var(--radius-lg);
+  gap: 24px;
 }
 
 .error {

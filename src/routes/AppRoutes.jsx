@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from '../components/Layout/Layout.jsx';
+import AuthLayout from '../components/AuthLayout/AuthLayout.jsx';
 import HomePage from '../pages/HomePage.jsx';
 import RecipesPage from '../pages/RecipesPage.jsx';
 import RecipeDetailPage from '../pages/RecipeDetailPage.jsx';
@@ -16,6 +17,10 @@ import NotFoundPage from '../pages/NotFoundPage.jsx';
 export default function AppRoutes() {
   return (
     <Routes>
+      <Route element={<AuthLayout />}>
+        <Route path="ingresar" element={<LoginPage />} />
+        <Route path="registro" element={<RegisterPage />} />
+      </Route>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="recetas" element={<RecipesPage />} />
@@ -26,8 +31,6 @@ export default function AppRoutes() {
           <Route path="mis-recetas/:id" element={<MyRecipeDetailPage />} />
           <Route path="mis-recetas/:id/editar" element={<EditRecipePage />} />
         </Route>
-        <Route path="ingresar" element={<LoginPage />} />
-        <Route path="registro" element={<RegisterPage />} />
         <Route path="contacto" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
