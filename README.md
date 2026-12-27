@@ -9,7 +9,7 @@ Aplicación web para descubrir recetas de todo el mundo, guardar las favoritas y
 - **Mis recetas** con operaciones CRUD completas: crear, ver, editar y eliminar, con imagen y listas editables.
 - Guardado de recetas del catálogo en la colección personal.
 - Autenticación de demostración: registro, ingreso y cierre de sesión, con recetas separadas por cuenta.
-- Formulario de contacto con validación, confirmación de envío y manejo de errores, mediante [FormSubmit](https://formsubmit.co/).
+- Formulario de contacto con validación, confirmación de envío y manejo de errores, mediante [Web3Forms](https://web3forms.com/).
 - Diseño responsive desde 320px, con navegación inferior en móviles.
 - Transiciones entre páginas con la View Transitions API.
 - Página 404.
@@ -81,7 +81,7 @@ La autenticación es una demostración y **no es segura para producción**. No u
 
 ## Contacto
 
-El formulario envía los mensajes a través de FormSubmit. El primer envío dispara un correo de activación a la casilla de destino, que debe confirmarse para empezar a recibir mensajes. La dirección se configura en `src/services/contactApi.js`.
+El formulario envía los mensajes a través de Web3Forms. La casilla de destino está asociada a la access key, que es pública por diseño y se configura en `src/services/contactApi.js`.
 
 ## Autor
 
