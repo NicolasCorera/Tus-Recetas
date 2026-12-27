@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { loadRecipes, saveRecipes } from '../services/recipeStorage';
+import useAuth from './useAuth.js';
 
 export default function useMyRecipes() {
-  const [recipes, setRecipes] = useState(loadRecipes);
+  const { user } = useAuth();
+  const [recipes, setRecipes] = useState(() => loadRecipes(user?.id));
 
   function persist(nextRecipes) {
-    saveRecipes(nextRecipes);
+    saveRecipes(user.id, nextRecipes);
     setRecipes(nextRecipes);
   }
 

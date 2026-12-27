@@ -1,14 +1,26 @@
 const STORAGE_KEY = 'tusrecetas:my-recipes';
 
-export function loadRecipes() {
+function getUserKey(userId) {
+  return `${STORAGE_KEY}:${userId}`;
+}
+
+export function loadRecipes(userId) {
+  if (!userId) return [];
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(getUserKey(userId));
     return stored ? JSON.parse(stored) : [];
   } catch {
     return [];
   }
 }
 
-export function saveRecipes(recipes) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+export function saveRecipes(userId, recipes) {
+  localStorage.setItem(getUserKey(userId), JSON.stringify(recipes));
+}
+
+export function claimLegacyRecipes(userId) {
+  const legacy = localStorage.getItem(STORAGE_KEY);
+  if (!legacy) return;
+  localStorage.setItem(getUserKey(userId), legacy);
+  localStorage.removeItem(STORAGE_KEY);
 }
