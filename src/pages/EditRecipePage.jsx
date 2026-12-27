@@ -14,11 +14,11 @@ export default function EditRecipePage() {
 
   function handleSubmit(data) {
     updateRecipe(id, data);
-    navigate('/mis-recetas');
+    navigate('/mis-recetas', { viewTransition: true });
   }
 
   function handleCancel() {
-    navigate(`/mis-recetas/${id}`);
+    navigate(`/mis-recetas/${id}`, { viewTransition: true });
   }
 
   if (!recipe) return <NotFoundPage />;

@@ -14,7 +14,7 @@ export default function AuthLayout() {
         <img src={IMAGES.heroMain} alt="Plato cocinándose en una olla" className={styles.image} />
       </div>
       <main className={styles.main}>
-        <Link to="/" className={styles.back}><Icon name="arrow_back" /> Inicio</Link>
+        <Link to="/" viewTransition className={styles.back}><Icon name="arrow_back" /> Inicio</Link>
         <div key={pathname} className={styles.panel}>
           <Outlet />
         </div>

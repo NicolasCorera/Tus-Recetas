@@ -114,3 +114,34 @@ em {
   line-height: 1;
   vertical-align: middle;
 }
+
+/* View transitions */
+::view-transition-old(page) {
+  animation: page-out 0.18s ease both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 0.35s ease 0.1s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -33,7 +33,7 @@ export default function RecipeCard({ recipe, to, index, variant = 'overlay', hea
           <span>{formatNumber(index)}</span>
         </p>
         <Heading className={styles.title}>
-          <Link to={to} className={styles.link}>{recipe.name}</Link>
+          <Link to={to} viewTransition className={styles.link}>{recipe.name}</Link>
         </Heading>
         {children && <div className={styles.actions}>{children}</div>}
       </div>

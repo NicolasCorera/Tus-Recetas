@@ -12,15 +12,15 @@ export default function Header({ hideActive = false }) {
   return (
     <header className={styles.header}>
       <div className={styles.pill}>
-        <Link to="/" className={styles.logo}>
+        <Link viewTransition to="/" className={styles.logo}>
           <img src={IMAGES.logo} alt="" width="36" height="36" className={styles.logoImage} />
           Tus <em>Recetas</em>
         </Link>
         <nav aria-label="Principal" className={styles.nav}>
-          <NavLink to="/" end className={getLinkClassName}><Icon name="home" /> Inicio</NavLink>
-          <NavLink to="/recetas" className={getLinkClassName}><Icon name="restaurant_menu" /> Recetas</NavLink>
-          <NavLink to="/mis-recetas" className={getLinkClassName}><Icon name="menu_book" /> Mis recetas</NavLink>
-          <NavLink to="/contacto" className={getLinkClassName}><Icon name="mail" /> Contacto</NavLink>
+          <NavLink viewTransition to="/" end className={getLinkClassName}><Icon name="home" /> Inicio</NavLink>
+          <NavLink viewTransition to="/recetas" className={getLinkClassName}><Icon name="restaurant_menu" /> Recetas</NavLink>
+          <NavLink viewTransition to="/mis-recetas" className={getLinkClassName}><Icon name="menu_book" /> Mis recetas</NavLink>
+          <NavLink viewTransition to="/contacto" className={getLinkClassName}><Icon name="mail" /> Contacto</NavLink>
         </nav>
         <ProfileMenu />
       </div>

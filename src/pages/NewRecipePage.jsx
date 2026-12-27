@@ -11,11 +11,11 @@ export default function NewRecipePage() {
 
   function handleSubmit(data) {
     addRecipe(data);
-    navigate('/mis-recetas');
+    navigate('/mis-recetas', { viewTransition: true });
   }
 
   function handleCancel() {
-    navigate('/mis-recetas');
+    navigate('/mis-recetas', { viewTransition: true });
   }
 
   return (

@@ -21,7 +21,7 @@ export default function RecipeDetailPage() {
 
   function handleSave() {
     if (!user) {
-      navigate('/ingresar', { state: { from: `/recetas/${id}` } });
+      navigate('/ingresar', { state: { from: `/recetas/${id}` }, viewTransition: true });
       return;
     }
     if (savedRecipe) {

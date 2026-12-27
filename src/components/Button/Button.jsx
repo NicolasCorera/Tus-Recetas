@@ -12,7 +12,7 @@ export default function Button({ to, variant = 'primary', size, icon, className:
   );
 
   if (to) {
-    return <Link to={to} className={className} {...props}>{content}</Link>;
+    return <Link to={to} viewTransition className={className} {...props}>{content}</Link>;
   }
 
   return <button type={type} className={className} {...props}>{content}</button>;

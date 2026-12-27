@@ -25,7 +25,7 @@ export default function MyRecipeDetailPage() {
 
   function handleConfirmDelete() {
     deleteRecipe(recipe.id);
-    navigate('/mis-recetas');
+    navigate('/mis-recetas', { viewTransition: true });
   }
 
   if (!recipe) return <NotFoundPage />;
