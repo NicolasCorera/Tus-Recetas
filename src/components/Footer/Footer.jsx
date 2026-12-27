@@ -13,6 +13,7 @@ export default function Footer() {
           <Link to="/">Inicio</Link>
           <Link to="/recetas">Recetas</Link>
           <Link to="/mis-recetas">Mis recetas</Link>
+          <Link to="/contacto">Contacto</Link>
         </nav>
         <p className={styles.wordmark}>Tus <em>Recetas</em></p>
       </div>

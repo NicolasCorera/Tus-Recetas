@@ -20,6 +20,7 @@ export default function Header({ hideActive = false }) {
           <NavLink to="/" end className={getLinkClassName}><Icon name="home" /> Inicio</NavLink>
           <NavLink to="/recetas" className={getLinkClassName}><Icon name="restaurant_menu" /> Recetas</NavLink>
           <NavLink to="/mis-recetas" className={getLinkClassName}><Icon name="menu_book" /> Mis recetas</NavLink>
+          <NavLink to="/contacto" className={getLinkClassName}><Icon name="mail" /> Contacto</NavLink>
         </nav>
         <ProfileMenu />
       </div>

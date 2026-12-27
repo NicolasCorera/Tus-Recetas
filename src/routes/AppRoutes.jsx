@@ -7,6 +7,7 @@ import MyRecipesPage from '../pages/MyRecipesPage.jsx';
 import MyRecipeDetailPage from '../pages/MyRecipeDetailPage.jsx';
 import NewRecipePage from '../pages/NewRecipePage.jsx';
 import EditRecipePage from '../pages/EditRecipePage.jsx';
+import ContactPage from '../pages/ContactPage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
 export default function AppRoutes() {
@@ -20,6 +21,7 @@ export default function AppRoutes() {
         <Route path="mis-recetas/nueva" element={<NewRecipePage />} />
         <Route path="mis-recetas/:id" element={<MyRecipeDetailPage />} />
         <Route path="mis-recetas/:id/editar" element={<EditRecipePage />} />
+        <Route path="contacto" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

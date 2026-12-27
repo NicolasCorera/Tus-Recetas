@@ -10,7 +10,9 @@
 
 .pill {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 32px;
   padding: 8px 12px 8px 20px;
   background: var(--cream-bright);
@@ -36,6 +38,8 @@
 /* Navigation */
 .nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 4px;
 }
