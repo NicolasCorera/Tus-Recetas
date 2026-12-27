@@ -27,8 +27,8 @@ Aplicación web para descubrir recetas de todo el mundo, guardar las favoritas y
 Requiere [Node.js](https://nodejs.org/) 20.19 o superior.
 
 ```bash
-git clone https://github.com/NicolasCorera/tusrecetas.git
-cd tusrecetas
+git clone https://github.com/NicolasCorera/Tus-Recetas.git
+cd Tus-Recetas
 npm install
 npm run dev
 ```
