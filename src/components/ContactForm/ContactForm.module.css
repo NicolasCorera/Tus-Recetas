@@ -1,0 +1,20 @@
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  background: var(--surface-low);
+  border-radius: var(--radius-lg);
+}
+
+.honey {
+  display: none;
+}
+
+.error {
+  padding: 12px 16px;
+  background: var(--error-container);
+  border-radius: var(--radius-sm);
+  color: var(--error);
+}
